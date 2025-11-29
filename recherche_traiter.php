@@ -9,10 +9,18 @@
     include 'entête.php';
   ?>
 </head>
-
 <?php
 require_once('connexion.php');
-$stmt = $connexion->prepare("SELECT * From livre l Inner join auteur a on(l.noauteur = a.noauteur");
+$stmt = $connexion->prepare("SELECT * From livre l Inner join auteur a on(l.noauteur = a.noauteur) Where a.prenom like :recherche ");
 $stmt->setFetchMode(PDO::FETCH_OBJ);
+$recherche = $_GET['AuteurRechercher'];
+$stmt->bindValue(':recherche', $recherche);
 $stmt->execute();
+
+while($enregistrement = $stmt->fetch())
+  {
+    echo $enregistrement->titre;
+    echo '<br>';
+    echo '<br>';
+  }
 ?>
