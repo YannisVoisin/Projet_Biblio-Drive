@@ -11,7 +11,7 @@
 </head>
 <?php
 require_once('connexion.php');
-$stmt = $connexion->prepare("SELECT * From livre l Inner join auteur a on(l.noauteur = a.noauteur) Where a.prenom like :recherche ");
+$stmt = $connexion->prepare("SELECT * From livre l Inner join auteur a on(l.noauteur = a.noauteur) Where a.nom like :recherche Order By anneeparution ASC");
 $stmt->setFetchMode(PDO::FETCH_OBJ);
 $recherche = $_GET['AuteurRechercher'];
 $stmt->bindValue(':recherche', $recherche);
@@ -19,7 +19,7 @@ $stmt->execute();
 
 while($enregistrement = $stmt->fetch())
   {
-    echo $enregistrement->titre;
+    echo '<a href = "http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$enregistrement->nolivre.'">'.$enregistrement->titre.'('.$enregistrement->anneeparution.')</a>';
     echo '<br>';
     echo '<br>';
   }

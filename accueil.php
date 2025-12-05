@@ -31,13 +31,13 @@ $image2 = $stmt->fetch();
 $image3 = $stmt->fetch();
 
       echo '<div class="carousel-item active">
-      <img src="./images/'.$image1->photo.'" alt="Los Angeles" class="d-block" style="width:20%">
+      <a href="http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$image1->nolivre.'"><img src="./images/'.$image1->photo.'" alt="Los Angeles" class="d-block" style="width:20%"></a>
     </div>
     <div class="carousel-item">
-      <img src="./images/'.$image2->photo.'" alt="Chicago" class="d-block" style="width:20%">
+      <a href="http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$image2->nolivre.'"><img src="./images/'.$image2->photo.'" alt="Chicago" class="d-block" style="width:20%"></a>
     </div>
     <div class="carousel-item">
-      <img src="./images/'.$image3->photo.'" alt="New York" class="d-block" style="width:20%">
+      <a href="http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$image3->nolivre.'"><img src="./images/'.$image3->photo.'" alt="New York" class="d-block" style="width:20%"></a>
     </div>';
 ?>
     </div>

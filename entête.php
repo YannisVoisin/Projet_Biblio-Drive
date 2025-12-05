@@ -7,7 +7,7 @@
                 </p>
                 <nav class="navbar navbar-expand-sm ">
                     <div class="container-fluid">
-                        <form id="recherche" class="d-flex" action="" method="get">
+                        <form id="recherche" class="d-flex" action="recherche_traiter.php" method="get">
                             <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l'auteur)" name="AuteurRechercher">
                             <input class="btn btn-primary" type="submit">
                         </form>
@@ -15,7 +15,7 @@
                 </nav>
             </div>
             <div class="col-md-3">
-                <img src = "logo.png" style="width:40%">
+                <a href="accueil.php"><img src = "logo.png" style="width:40%"></a>
             </div>
         </div>
     </div>
