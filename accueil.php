@@ -1,19 +1,10 @@
-<html lang="fr">
-<head>
-  <title>Bootstrap Example</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <?php
-    include 'entête.php';
-  ?>
-</head>
-<body>
+<?php
+  include 'entête.php';
+?>
 
-<div class="conteneur">
-<h2>Dernières acquisitions<h2>
+<div class="conteneur col-md-9 d-flex justify-content-center flex-direction-column">
 <div id="demo" class="carousel slide" data-bs-ride="carousel">
+<h2>Dernières acquisitions</h2>
   <div class="carousel-indicators">
     <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
     <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
@@ -31,13 +22,13 @@ $image2 = $stmt->fetch();
 $image3 = $stmt->fetch();
 
       echo '<div class="carousel-item active">
-      <a href="http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$image1->nolivre.'"><img src="./images/'.$image1->photo.'" alt="Los Angeles" class="d-block" style="width:20%"></a>
+      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image1->nolivre.'"><img src="./images/'.$image1->photo.'" alt="Los Angeles" class="d-block"></a>
     </div>
     <div class="carousel-item">
-      <a href="http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$image2->nolivre.'"><img src="./images/'.$image2->photo.'" alt="Chicago" class="d-block" style="width:20%"></a>
+      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image2->nolivre.'"><img src="./images/'.$image2->photo.'" alt="Chicago" class="d-block"></a>
     </div>
     <div class="carousel-item">
-      <a href="http://localhost/Projet_Biblio-Drive/Détail_dUn_livre.php?nolivre='.$image3->nolivre.'"><img src="./images/'.$image3->photo.'" alt="New York" class="d-block" style="width:20%"></a>
+      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image3->nolivre.'"><img src="./images/'.$image3->photo.'" alt="New York" class="d-block"></a>
     </div>';
 ?>
     </div>
@@ -50,10 +41,4 @@ $image3 = $stmt->fetch();
     </button>
   </div>
 </div>
-</body>
-</html>
 
-<!-- ./images/'.$image1->photo.'
- ./images/'.$image2->photo.'
-./images/'.$image3->photo.'
--->

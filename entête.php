@@ -1,4 +1,13 @@
-<body>
+<html lang="fr">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./accueil.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+  <body>
     <div class="container-fluid">
         <div class = "row">
             <div class="col-md-9">
@@ -8,15 +17,14 @@
                 <nav class="navbar navbar-expand-sm ">
                     <div class="container-fluid">
                         <form id="recherche" class="d-flex" action="recherche_traiter.php" method="get">
-                            <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l'auteur)" name="AuteurRechercher">
+                            <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l'auteur)" name="AuteurRechercher" style="width:800px">
                             <input class="btn btn-primary" type="submit">
                         </form>
                     </div>
                 </nav>
             </div>
             <div class="col-md-3">
-                <a href="accueil.php"><img src = "logo.png" style="width:40%"></a>
+                <a class="d-flex justify-content-center" href="accueil.php"><img src = "logo.png" style="width:40%"></a>
             </div>
         </div>
     </div>
-</body>
