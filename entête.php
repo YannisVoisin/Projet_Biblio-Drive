@@ -9,9 +9,6 @@
                     <div class="container-fluid">
                         <form id="recherche" class="d-flex" action="" method="get">
                             <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l'auteur)" name="AuteurRechercher">
-                            <?php
-                            
-                            ?>
                             <input class="btn btn-primary" type="submit">
                         </form>
                     </div>
