@@ -1,5 +1,9 @@
 <?php
     include 'entête.php';
+?>
+<div class="container-fluid d-flex row">
+  <div class="col-md-9">
+<?php
 require_once('connexion.php');
 $stmt = $connexion->prepare("SELECT * From livre l Inner join auteur a on(l.noauteur = a.noauteur) Where a.nom like :recherche Order By anneeparution ASC");
 $stmt->setFetchMode(PDO::FETCH_OBJ);
@@ -14,3 +18,10 @@ while($enregistrement = $stmt->fetch())
     echo '<br>';
   }
 ?>
+</div>
+<div class="col-md-3">
+<?php
+  include 'connexion_utilisateur.php';
+?>
+</div>
+</div>

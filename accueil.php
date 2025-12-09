@@ -2,6 +2,7 @@
   include 'entête.php';
 ?>
 
+<div class ="containeur-fluid d-flex row">
 <div class="conteneur col-md-9 d-flex justify-content-center flex-direction-column">
 <div id="demo" class="carousel slide" data-bs-ride="carousel">
 <h2>Dernières acquisitions</h2>
@@ -41,4 +42,7 @@ $image3 = $stmt->fetch();
     </button>
   </div>
 </div>
-
+<?php
+  include 'connexion_utilisateur.php';
+?>
+</div>
