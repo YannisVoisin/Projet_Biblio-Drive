@@ -42,7 +42,9 @@ $image3 = $stmt->fetch();
     </button>
   </div>
 </div>
+<div class="col-md-3">
 <?php
   include 'connexion_utilisateur.php';
 ?>
+</div>
 </div>

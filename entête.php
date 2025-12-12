@@ -19,7 +19,8 @@
                         <form id="recherche" class="d-flex" action="recherche_traiter.php" method="get">
                             <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l'auteur)" name="AuteurRechercher" style="width:800px">
                             <input class="btn btn-primary" type="submit">
-                        </form>
+                            <a href="pannier.php" class="btn btn-white border-black" type="button">Pannier</a>
+                        </form>                        
                     </div>
                 </nav>
             </div>
