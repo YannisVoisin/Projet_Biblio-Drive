@@ -1,30 +1,52 @@
 <?php
-
-
-if (isset($_SESSION['connexion'])) {
+$status = '';
+if (isset($_SESSION['prenom'])) {
     echo '<div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column" style="width: 250px">';
-    //if ($utilisateur) {
-        echo '<h5>'.$_SESSION['prenom'].' '.$utilisateur->nom.'</h5>
-        <p>'.$utilisateur->mel.'</p>
-        <br>
-        <p>'.$utilisateur->adresse.'</p>
-        <h5>'.$utilisateur->codepostal.' '.$utilisateur->ville.'</h5>
-        <br>
-        <form id="deconnexion" method="post">
-        <input value="Déconnexion" type="submit" name="deconnexion">';
-        $_SESSION['connexion'] = "client";
-        if (isset($_SESSION['connexion'])) {
-            unset($_SESSION['connexion']);
-        }
-   // }else{
-   //    echo 'mauvaise valeur';
-   // }
+    echo '<h5>'.$_SESSION['prenom'].' '.$_SESSION['nom'].'</h5>
+    <p>'.$_SESSION['mail'].'</p>
+    <br>
+    <p>'.$_SESSION['adresse'].'</p>
+    <h5>'.$_SESSION['codepostal'].' '.$_SESSION['ville'].'</h5>
+    <br>
+    <form id="deconnexion" method="post">
+    <input value="Déconnexion" type="submit" name="btndeconnexion">';
+    if (isset($_POST['btndeconnexion'])) {
+        session_destroy();
+        header('location:accueil.php');
+    }
     echo '</div>';
 
-} elseif (!isset($_POST['btnconnexion'])) {
+} elseif (isset($_POST['btnconnexion'])) {
+    require_once('connexion.php');
+    $stmt = $connexion->prepare("SELECT * From utilisateur Where mel = :id AND motdepasse = :mdp");
+    $stmt->setFetchMode(PDO::FETCH_OBJ);
+    $id = $_POST['id'];
+    $mdp = $_POST['mdp'];
+    $stmt->bindValue(':id', $id);
+    $stmt->bindValue(':mdp', $mdp);
+    $stmt->execute();
+    $utilisateur = $stmt->fetch();
+    
+    if ($utilisateur) {
+        $_SESSION['mail'] = $utilisateur->mel;
+        $_SESSION['nom'] = $utilisateur->nom;
+        $_SESSION['prenom'] = $utilisateur->prenom;
+        $_SESSION['adresse'] = $utilisateur->adresse;
+        $_SESSION['ville'] = $utilisateur->ville;
+        $_SESSION['codepostal'] = $utilisateur->codepostal;
+        $_SESSION['profil'] = $utilisateur->profil;
+        header('location:accueil.php');
+    } else {
+        echo "Identifiant et/ou mot de passe incorrect, revenez à l'accueil pour réessayer";
+    }
+    
+    
+    /**/
+
+} elseif (!isset($_SESSION['prenom'])) {
     echo '<form id="connexion" method="post">
-    <div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column" style="width: 250px">
-        <h3>Se connecter</h3>
+    <div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column" style="width: 250px">';
+        echo '<h3>Se connecter</h3>
         <h4 class="mt-3">Identifiant</h4>
         <input class="mt-3" type="text" name="id">
         <h4 class="mt-3">Mot de passe</h4>
@@ -34,17 +56,5 @@ if (isset($_SESSION['connexion'])) {
         <input class="mt-3" type="submit" Value="Connexion" name ="btnconnexion">
     </div>
     </form>';
-} else {
-
-    require_once('connexion.php');
-$stmt = $connexion->prepare("SELECT * From utilisateur Where mel = :id AND motdepasse = :mdp");
-$stmt->setFetchMode(PDO::FETCH_OBJ);
-$id = $_POST['id'];
-$mdp = $_POST['mdp'];
-$stmt->bindValue(':id', $id);
-$stmt->bindValue(':mdp', $mdp);
-$stmt->execute();
-$utilisateur = $stmt->fetch();
-// session_start ! ! !! !  !:! 
-
+    
 }
