@@ -17,10 +17,15 @@ echo '<div class=" contener col-md-9 d-flex flex-direction-row">
 <h5>Auteur : '.$livre->prenom.' '.$livre->nom.'</h5>
 <h5>ISBN13 : '.$livre->isbn13.'</h5>
 <h5 style="color: red">Résumé du livre</h5>
-<p>'.$livre->detail.'</p>';
+<p>'.$livre->detail.'</p>
+<p>Date de parution : '.$livre->anneeparution.'</p>';
 if (!isset($_SESSION['prenom'])) {
   echo '<h5>Pour pouvoir réserver vous devez posséder un compte et vous identifier</h5>';
 } else {
+  $_SESSION['réservation']+=1;
+  $_SESSION['auteur'][$_SESSION['réservation']] = "".$livre->prenom." ".$livre->nom."";
+  $_SESSION['titre'][$_SESSION['réservation']] ="".$livre->titre."";
+  $_SESSION['date'][$_SESSION['réservation']] ="".$livre->anneeparution."";
   echo '<a href="pannier.php" class="btn btn-white border-black" type="button">Emprunter (ajout au pannier)</a>';
 }  
 echo '</div>

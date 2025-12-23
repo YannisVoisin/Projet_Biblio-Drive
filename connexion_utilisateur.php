@@ -35,6 +35,7 @@ if (isset($_SESSION['prenom'])) {
         $_SESSION['ville'] = $utilisateur->ville;
         $_SESSION['codepostal'] = $utilisateur->codepostal;
         $_SESSION['profil'] = $utilisateur->profil;
+        $_SESSION['réservation']=0;
         header('location:accueil.php');
     } else {
         echo "Identifiant et/ou mot de passe incorrect, revenez à l'accueil pour réessayer";
