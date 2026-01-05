@@ -8,27 +8,34 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
   <body>
+<?php
+session_start();
+?>
     <div class="container-fluid">
         <div class = "row">
             <div class="col-md-9">
                 <p>
                     La Blibliothèque de Moulinsart est fermé au public jusqu'à nouvel ordre mais il vous est possible de réserver et retirer vos livres via notre service Biblio Drive !
                 </p>
-                <nav class="navbar navbar-expand-sm ">
-                    <div class="container-fluid">
-                        <form id="recherche" class="d-flex" action="recherche_traiter.php" method="get">
-                            <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l'auteur)" name="AuteurRechercher" style="width:800px">
-                            <input class="btn btn-primary" type="submit" value="Rechercher">
-                            <a href="pannier.php" class="btn btn-white border-black" type="button">Panier</a>
-                        </form>                        
-                    </div>
-                </nav>
+<?php
+if (isset($_SESSION['profil']) and $_SESSION['profil']=="admin") {
+    echo '<div class="container border border-dark"><a href="ajouter_un_livre.php" class="btn">Ajouter un livre</a> <a href="creer_un_membre.php" class="btn">Créer un membre</a></div>';
+} else {
+    echo '<nav class="navbar">
+    <div class="container">
+    <form id="recherche" class="d-flex" action="recherche_traiter.php" method="get">
+    <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l auteur)" name="AuteurRechercher" style="width:800px">
+    <input class="btn btn-primary" type="submit" value="Rechercher">
+    <a href="pannier.php" class="btn btn-white border-black" type="button">Panier</a>
+    </form>
+    </div>
+    </nav>';
+}
+   
+?>                     
             </div>
             <div class="col-md-3">
                 <a class="d-flex justify-content-center" href="accueil.php"><img src = "logo.png" style="width:40%"></a>
             </div>
         </div>
     </div>
-<?php
-session_start();
-?>
