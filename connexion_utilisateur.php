@@ -41,9 +41,6 @@ if (isset($_SESSION['prenom'])) {
     } else {
         echo "Identifiant et/ou mot de passe incorrect, revenez à l'accueil pour réessayer";
     }
-    
-    
-    /**/
 
 } elseif (!isset($_SESSION['prenom'])) {
     echo '<form id="connexion" method="post">
