@@ -1,6 +1,6 @@
 <html lang="fr">
 <head>
-  <title>Bootstrap Example</title>
+  <title>Biblio-Drive</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -23,10 +23,10 @@ if (isset($_SESSION['profil']) and $_SESSION['profil']=="admin") {
 } else {
     echo '<nav class="navbar">
     <div class="container">
-    <form id="recherche" class="d-flex" action="recherche_traiter.php" method="get">
-    <input class="form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l auteur)" name="AuteurRechercher" style="width:800px">
+    <form class="d-flex" action="recherche_traiter.php" method="get">
+    <input class="barre-recherche form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l auteur)" name="AuteurRechercher" style="width:800px">
     <input class="btn btn-primary" type="submit" value="Rechercher">
-    <a href="pannier.php" class="btn btn-white border-black" type="button">Panier</a>
+    <a href="panier.php" class="btn btn-white border-black" type="button">Panier</a>
     </form>
     </div>
     </nav>';
@@ -39,3 +39,4 @@ if (isset($_SESSION['profil']) and $_SESSION['profil']=="admin") {
             </div>
         </div>
     </div>
+    <div class="containeur-fluid d-flex row">

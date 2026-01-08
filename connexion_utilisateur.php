@@ -36,6 +36,7 @@ if (isset($_SESSION['prenom'])) {
         $_SESSION['codepostal'] = $utilisateur->codepostal;
         $_SESSION['profil'] = $utilisateur->profil;
         $_SESSION['panier']= array("tableaupanier"=>$panier, "mail"=>$utilisateur->mel);
+        $_SESSION['panier']['tableaupanier'] = [];
         $_SESSION['reservations'] = 5;
         header('location:accueil.php');
     } else {

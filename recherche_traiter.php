@@ -1,7 +1,6 @@
 <?php
     include 'entête.php';
 ?>
-<div class="container-fluid d-flex row">
 <div class="col-md-9">
 <?php
 require_once('connexion.php');
@@ -19,11 +18,5 @@ if(isset($_GET['AuteurRechercher'])) {
       echo '<br>';
     }
 }
+include 'pied_de_page.php';
 ?>
-</div>
-<div class="col-md-3">
-<?php
-  include 'connexion_utilisateur.php';
-?>
-</div>
-</div>

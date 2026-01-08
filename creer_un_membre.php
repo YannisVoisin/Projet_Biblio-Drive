@@ -1,7 +1,6 @@
 <?php
 include 'entête.php'
 ?>
-<div class="containeur-fluid d-flex row">
 <div class="contener col-md-9 d-flex align-items-center flex-column">
     <h1 class="text-danger">Créer un membre</h1>
 <?php
@@ -43,9 +42,5 @@ if ((isset($_POST['btncreermembre'])) and ($_POST['mel'] == "" or $_POST['mdp'] 
     $stmt->execute();
     echo 'Ajout affectué';
 }
-echo '</div>
-<div class="col-md-3">';
-include 'connexion_utilisateur.php';
+include 'pied_de_page.php';
 ?>
-</div>
-</div>

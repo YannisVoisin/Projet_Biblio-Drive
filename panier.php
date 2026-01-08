@@ -1,15 +1,13 @@
 <?php
 include 'entête.php'
 ?>
-
-<div class ="containeur-fluid d-flex row">
-<div class="container d-flex justify-content-center align-items-center border col-md-9 flex-column" style="width: 600px">
-<h1 class="d-flex justify-content-center" style="color: lime">Votre panier</h1>
+<div class="contener col-md-9 d-flex align-items-center flex-column">
+<h1 class="d-flex justify-content-center text-success">Votre panier</h1>
 <br>
 
 <?php
 if (!isset($_SESSION['prenom'])) {
-    echo '<hr> Pour pouvoir visionner votre pannier, il faut que vous vous connectiez à votre compte client.';
+    echo '<hr> Pour pouvoir visionner votre panier, il faut que vous vous connectiez à votre compte client.';
 } else {
     if (isset($_GET['nolivre'])) {
         require_once('connexion.php');
@@ -20,13 +18,13 @@ if (!isset($_SESSION['prenom'])) {
         $stmt->execute();
         $livre = $stmt->fetch();
         $_SESSION['panier']['tableaupanier'][$nolivre] = ''.$livre->prenom.' '.$livre->nom.' - '.$livre->titre.' ('.$livre->anneeparution.')';
-        header("Location: pannier.php");
+        header("Location: panier.php");
     }
 
     if (isset($_GET['suprimer'])) {
         $livresuprimer = $_GET['suprimer'];
         unset($_SESSION['panier']['tableaupanier'][$livresuprimer]);
-        header("Location: pannier.php");
+        header("Location: panier.php");
     }
 
     require_once('connexion.php');
@@ -35,18 +33,18 @@ if (!isset($_SESSION['prenom'])) {
     $stmd->execute();
     $emprunts = $stmd->fetch(PDO::FETCH_OBJ);
     $_SESSION['reservations'] = 5- (count($_SESSION['panier']['tableaupanier']) + $emprunts->total);
-    echo '<h6 class="d-flex justify-content-center" style="color: blue">(encore '.$_SESSION["reservations"].' réservation(s) possible(s), '.$emprunts->total.' emprunt(s) en cours)</h6>';
+    echo '<h6 class="d-flex justify-content-center text-primary">(encore '.$_SESSION["reservations"].' réservation(s) possible(s), '.$emprunts->total.' emprunt(s) en cours)</h6>';
 
-    foreach ( $_SESSION['panier']['tableaupanier'] as $x => $value) {
+    foreach ($_SESSION['panier']['tableaupanier'] as $x => $value) {
         echo '<div class="elements">';
         echo "<br>
         <br>";
-        echo ''.$value.'<a href="http://localhost/Projet_Biblio-Drive/pannier.php?suprimer='.$x.'" class="btn btn-white border-black" type="button">Annuler</a>';
+        echo ''.$value.'<a href="http://localhost/Projet_Biblio-Drive/panier.php?suprimer='.$x.'" class="btn btn-white border-black" type="button">Annuler</a>';
         echo '</div>';
     }
-    echo '<br><a href="http://localhost/Projet_Biblio-Drive/pannier.php?bouton=valider." class="btn btn-white border-black" type="button">Valider le panier</a>';
+    echo '<br><a href="http://localhost/Projet_Biblio-Drive/panier.php?boutonpanier=valider." class="btn btn-white border-black" type="button">Valider le panier</a>';
 
-    if (isset($_GET['bouton'])) {
+    if (isset($_GET['boutonpanier'])) {
         require_once('connexion.php');
         $mel = $_SESSION['mail'];
         $dateemprunt = date("Y-m-d");
@@ -58,13 +56,9 @@ if (!isset($_SESSION['prenom'])) {
             $stmc->execute();
         }
         $_SESSION['panier']['tableaupanier'] = [];
-        header("Location: pannier.php");
+        header("Location: panier.php");
         echo 'Emprunt effectué';
     }
 }
-echo '</div>';
-echo '<div class="col-md-3">';
-include 'connexion_utilisateur.php';
+include 'pied_de_page.php';
 ?>
-</div>
-</div>

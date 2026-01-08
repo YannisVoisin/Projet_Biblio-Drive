@@ -1,7 +1,6 @@
 <?php
 include 'entête.php'
 ?>
-<div class="containeur-fluid d-flex row">
 <div class="contener col-md-9 d-flex align-items-center flex-column">
     <h1 class="text-danger">Ajouter un livre</h1>
 <?php
@@ -14,8 +13,8 @@ if(!isset($_POST['btnajouter'])) {
     echo '<form class="d-flex flex-column" action="ajouter_un_livre.php" method="post">
         <span>Auteur : <select name="auteur">';
 
-    while($enregistrement = $stmt->fetch()) {
-        echo '<option value="'.$enregistrement->noauteur.'" selected> '.$enregistrement->nom.' </option>';
+    while($nomauteur = $stmt->fetch()) {
+        echo '<option value="'.$nomauteur->noauteur.'" selected> '.$nomauteur->nom.' </option>';
     }
     echo'</select></span>
         <span>Titre : <input type="text" name="titre"></span>
@@ -50,9 +49,5 @@ if ((isset($_POST['btnajouter'])) and ($_POST['auteur']=="" or $_POST['titre']==
     $stmb->execute();
     echo 'Ajout affectué';
 }
-echo '</div>
-<div class="col-md-3">';
-include 'connexion_utilisateur.php';
+include 'pied_de_page.php';
 ?>
-</div>
-</div>
