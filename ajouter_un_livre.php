@@ -8,7 +8,9 @@ require_once('connexion.php');
 $stmt = $connexion->prepare("SELECT noauteur, nom From auteur a");
 $stmt->setFetchMode(PDO::FETCH_OBJ);
 $stmt->execute();
-
+if ($_SESSION['profil'] != "admin") {
+    header('location:accueil.php');
+}else {
 if(!isset($_POST['btnajouter'])) {
     echo '<form class="d-flex flex-column" action="ajouter_un_livre.php" method="post">
         <span>Auteur : <select name="auteur">';
@@ -17,19 +19,16 @@ if(!isset($_POST['btnajouter'])) {
         echo '<option value="'.$nomauteur->noauteur.'" selected> '.$nomauteur->nom.' </option>';
     }
     echo'</select></span>
-        <span>Titre : <input type="text" name="titre"></span>
-        <span>ISBN13 : <input type="text" name="isbn"></span>
-        <span>Année de parution : <input type="text" name="anneeparution"></span>
-        <span>Résumé : <input type="text" name="resume"></span>
-        <span>image : <input type="text" name="image"></span>
+        <span>Titre : <input type="text" name="titre" required></span>
+        <span>ISBN13 : <input type="text" name="isbn"required></span>
+        <span>Année de parution : <input type="text" name="anneeparution" required></span>
+        <span>Résumé : <input type="text" name="resume" required></span>
+        <span>image : <input type="text" name="image" required></span>
         <hr>
         <input type="submit" value="Ajouter" name="btnajouter">
     </form>';
 }
-
-if ((isset($_POST['btnajouter'])) and ($_POST['auteur']=="" or $_POST['titre']=="" or $_POST['isbn']=="" or $_POST['anneeparution']=="" or $_POST['resume']=="" or $_POST['image']=="")) {
-    echo '<span class="text-danger">Vous n avez pas remplie correctement le formulaire</span>';
-}elseif (isset($_POST['btnajouter'])) {
+if (isset($_POST['btnajouter'])) {
     require_once('connexion.php');
     $noauteur = $_POST['auteur'];
     $titre = $_POST['titre'];
@@ -48,6 +47,7 @@ if ((isset($_POST['btnajouter'])) and ($_POST['auteur']=="" or $_POST['titre']==
     $stmb->bindParam(':photo', $photo);
     $stmb->execute();
     echo 'Ajout affectué';
+}
 }
 include 'pied_de_page.php';
 ?>

@@ -4,23 +4,24 @@ include 'entête.php'
 <div class="contener col-md-9 d-flex align-items-center flex-column">
     <h1 class="text-danger">Créer un membre</h1>
 <?php
+if ($_SESSION['profil'] != "admin") {
+    header('location:accueil.php');
+}else {
 if(!isset($_POST['btncreermembre'])) {
     echo '<form class="d-flex flex-column" action="creer_un_membre.php" method="post">
-        <span>Mel : <input type="text" name="mel"></span>
-        <span>Mot de passe : <input type="text" name="mdp"></span>
+        <span>Mel : <input type="text" name="mel" required></span>
+        <span>Mot de passe : <input type="text" name="mdp" required></span>
         <span>Nom : <input type="text" name="nom"></span>
-        <span>Prénom : <input type="text" name="prenom"></span>
-        <span>Adresse : <input type="text" name="adresse"></span>
-        <span>Ville : <input type="text" name="ville"></span>
-        <span>Code postal : <input type="text" name="codepostal"></span>
+        <span>Prénom : <input type="text" name="prenom" required></span>
+        <span>Adresse : <input type="text" name="adresse" required></span>
+        <span>Ville : <input type="text" name="ville" required></span>
+        <span>Code postal : <input type="text" name="codepostal" required></span>
         <hr>
         <input type="submit" value="Créer un membre" name="btncreermembre">
     </form>';
 }
 
-if ((isset($_POST['btncreermembre'])) and ($_POST['mel'] == "" or $_POST['mdp'] =="" or $_POST['nom']=="" or $_POST['prenom']=="" or $_POST['adresse']=="" or $_POST['ville']=="" or $_POST['codepostal']=="")) {
-    echo '<span class="text-danger">Vous n avez pas remplie correctement le formulaire</span>';
-}elseif (isset($_POST['btncreermembre'])) {
+if (isset($_POST['btncreermembre'])) {
     require_once('connexion.php');
     $mel = $_POST['mel'];
     $motdepasse = $_POST['mdp'];
@@ -42,5 +43,7 @@ if ((isset($_POST['btncreermembre'])) and ($_POST['mel'] == "" or $_POST['mdp'] 
     $stmt->execute();
     echo 'Ajout affectué';
 }
+}
+
 include 'pied_de_page.php';
 ?>

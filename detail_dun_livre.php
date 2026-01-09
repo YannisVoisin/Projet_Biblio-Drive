@@ -33,7 +33,7 @@ if ($emprunter) {
     if ($_SESSION['reservations']==0) {
       echo ' Vous ne pouvez plus emprunter de livres';
     } else {
-      echo '<a href="http://localhost/Projet_Biblio-Drive/panier.php?nolivre='.$nolivre.'" class="btn" role="button"> Emprunter (ajout au panier)</a>';
+      echo '<a href="http://localhost/Projet_Biblio-Drive/panier.php?nolivre='.$nolivre.'" class="btn btn-primary" role="button"> Emprunter (ajout au panier)</a>';
     }
   }
 }
