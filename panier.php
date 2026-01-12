@@ -1,7 +1,7 @@
 <?php
 include 'entête.php'
 ?>
-<div class="contener col-md-9 d-flex align-items-center flex-column">
+<div class="contener col-md-9 d-flex align-items-center flex-column mt-2">
 <h1 class="d-flex justify-content-center text-success">Votre panier</h1>
 <br>
 

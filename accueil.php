@@ -1,7 +1,7 @@
 <?php
   include 'entête.php';
 ?>
-<div class="container col-md-9 d-flex align-items-center flex-column">
+<div class="container col-md-9 d-flex align-items-center flex-column mt-2">
 <div id="demo" class="carousel slide" data-bs-ride="carousel">
 <h2>Dernières acquisitions</h2>
   <div class="carousel-indicators">

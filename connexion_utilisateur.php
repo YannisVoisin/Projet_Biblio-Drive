@@ -48,7 +48,7 @@ if (isset($_SESSION['prenom'])) {
     <div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column border-secondary rounded" style="width: 250px">';
         echo '<h3>Se connecter</h3>
         <h4 class="mt-3">Identifiant</h4>
-        <input class="mt-3" type="text" name="id">
+        <input class="mt-3" type="email" name="id">
         <h4 class="mt-3">Mot de passe</h4>
         <input class="mt-3" type="password" name="mdp">
         <br>

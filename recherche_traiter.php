@@ -1,7 +1,7 @@
 <?php
     include 'entête.php';
 ?>
-<div class="col-md-9">
+<div class="col-md-9 mt-2">
 <?php
 require_once('connexion.php');
 if(isset($_GET['AuteurRechercher'])) {

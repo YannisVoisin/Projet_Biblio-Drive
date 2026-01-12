@@ -1,7 +1,7 @@
 <?php
 include 'entête.php'
 ?>
-<div class="contener col-md-9 d-flex align-items-center flex-column">
+<div class="contener col-md-9 d-flex align-items-center flex-column mt-2">
     <h1 class="text-danger">Ajouter un livre</h1>
 <?php
 require_once('connexion.php');
@@ -20,9 +20,9 @@ if(!isset($_POST['btnajouter'])) {
     }
     echo'</select></span>
         <span class="p-2">Titre : <input type="text" name="titre" required></span>
-        <span class="p-2">ISBN13 : <input type="text" name="isbn"required></span>
-        <span class="p-2">Année de parution : <input type="text" name="anneeparution" required></span>
-        <span class="p-2">Résumé : <input type="text" name="resume" required></span>
+        <span class="p-2">ISBN13 : <input type="isbn" name="isbn"required></span>
+        <span class="p-2">Année de parution : <input type="number" name="anneeparution" required></span>
+        <span class="p-2">Résumé : <textarea type="text" name="resume" size="30" required></textarea></span>
         <span class="p-2">image : <input type="text" name="image" required></span>
         <hr>
         <input type="submit" value="Ajouter" name="btnajouter">

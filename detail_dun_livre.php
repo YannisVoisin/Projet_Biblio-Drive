@@ -1,7 +1,7 @@
 <?php
   include 'entête.php';
 ?>
-<div class=" contener col-md-9 d-flex flex-direction-row">
+<div class=" contener col-md-9 d-flex flex-direction-row mt-2">
 <?php
 require_once('connexion.php');
 $nolivre = $_GET['nolivre'];
