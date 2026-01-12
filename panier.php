@@ -39,10 +39,10 @@ if (!isset($_SESSION['prenom'])) {
         echo '<div class="elements">';
         echo "<br>
         <br>";
-        echo ''.$value.'<a href="http://localhost/Projet_Biblio-Drive/panier.php?suprimer='.$x.'" class="btn btn-white border-black" type="button">Annuler</a>';
+        echo ''.$value.'<a href="http://localhost/Projet_Biblio-Drive/panier.php?suprimer='.$x.'" class="btn btn-danger mx-2" type="button">Annuler</a>';
         echo '</div>';
     }
-    echo '<br><a href="http://localhost/Projet_Biblio-Drive/panier.php?boutonpanier=valider." class="btn btn-white border-black" type="button">Valider le panier</a>';
+    echo '<br><a href="http://localhost/Projet_Biblio-Drive/panier.php?boutonpanier=valider." class="btn btn-success mt-3" type="button">Valider le panier</a>';
 
     if (isset($_GET['boutonpanier'])) {
         require_once('connexion.php');

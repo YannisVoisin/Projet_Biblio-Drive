@@ -1,7 +1,7 @@
 <?php
 $status = '';
 if (isset($_SESSION['prenom'])) {
-    echo '<div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column" style="width: 250px">';
+    echo '<div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column border-secondary rounded" style="width: 250px">';
     echo '<h5>'.$_SESSION['prenom'].' '.$_SESSION['nom'].'</h5>
     <p>'.$_SESSION['mail'].'</p>
     <br>
@@ -9,7 +9,7 @@ if (isset($_SESSION['prenom'])) {
     <h5>'.$_SESSION['codepostal'].' '.$_SESSION['ville'].'</h5>
     <br>
     <form id="deconnexion" method="post">
-    <input value="Déconnexion" type="submit" name="btndeconnexion">';
+    <input class="btn btn-danger" value="Déconnexion" type="submit" name="btndeconnexion">';
     if (isset($_POST['btndeconnexion'])) {
         session_destroy();
         header('location:accueil.php');
@@ -45,7 +45,7 @@ if (isset($_SESSION['prenom'])) {
 
 } elseif (!isset($_SESSION['prenom'])) {
     echo '<form id="connexion" method="post">
-    <div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column" style="width: 250px">';
+    <div class="container d-flex justify-content-center align-items-center border col-md-3 flex-column border-secondary rounded" style="width: 250px">';
         echo '<h3>Se connecter</h3>
         <h4 class="mt-3">Identifiant</h4>
         <input class="mt-3" type="text" name="id">
@@ -53,7 +53,7 @@ if (isset($_SESSION['prenom'])) {
         <input class="mt-3" type="password" name="mdp">
         <br>
         <br>
-        <input class="mt-3" type="submit" Value="Connexion" name ="btnconnexion">
+        <input class="mt-3 mb-2" type="submit" Value="Connexion" name ="btnconnexion">
     </div>
     </form>';
     

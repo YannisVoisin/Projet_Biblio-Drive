@@ -12,18 +12,18 @@ if ($_SESSION['profil'] != "admin") {
     header('location:accueil.php');
 }else {
 if(!isset($_POST['btnajouter'])) {
-    echo '<form class="d-flex flex-column" action="ajouter_un_livre.php" method="post">
-        <span>Auteur : <select name="auteur">';
+    echo '<form class="d-flex flex-column border border-secondary rounded p-3 m-2" action="ajouter_un_livre.php" method="post">
+        <span class="p-2">Auteur : <select name="auteur">';
 
     while($nomauteur = $stmt->fetch()) {
         echo '<option value="'.$nomauteur->noauteur.'" selected> '.$nomauteur->nom.' </option>';
     }
     echo'</select></span>
-        <span>Titre : <input type="text" name="titre" required></span>
-        <span>ISBN13 : <input type="text" name="isbn"required></span>
-        <span>Année de parution : <input type="text" name="anneeparution" required></span>
-        <span>Résumé : <input type="text" name="resume" required></span>
-        <span>image : <input type="text" name="image" required></span>
+        <span class="p-2">Titre : <input type="text" name="titre" required></span>
+        <span class="p-2">ISBN13 : <input type="text" name="isbn"required></span>
+        <span class="p-2">Année de parution : <input type="text" name="anneeparution" required></span>
+        <span class="p-2">Résumé : <input type="text" name="resume" required></span>
+        <span class="p-2">image : <input type="text" name="image" required></span>
         <hr>
         <input type="submit" value="Ajouter" name="btnajouter">
     </form>';

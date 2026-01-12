@@ -21,13 +21,13 @@ $image2 = $stmt->fetch();
 $image3 = $stmt->fetch();
 
       echo '<div class="carousel-item active">
-      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image1->nolivre.'"><img src="./images/'.$image1->photo.'" alt="Los Angeles" class="d-block w-100"></a>
+      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image1->nolivre.'"><img src="./images/'.$image1->photo.'" alt="Los Angeles" class="d-block" style="width:310px; height:500px"></a>
     </div>
     <div class="carousel-item">
-      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image2->nolivre.'"><img src="./images/'.$image2->photo.'" alt="Chicago" class="d-block w-100"></a>
+      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image2->nolivre.'"><img src="./images/'.$image2->photo.'" alt="Chicago" class="d-block" style="width:310px; height:500px"></a>
     </div>
     <div class="carousel-item">
-      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image3->nolivre.'"><img src="./images/'.$image3->photo.'" alt="New York" class="d-block w-100"></a>
+      <a href="http://localhost/Projet_Biblio-Drive/detail_dun_livre.php?nolivre='.$image3->nolivre.'"><img src="./images/'.$image3->photo.'" alt="New York" class="d-block" style="width:310px; height:500px"></a>
     </div>';
 ?>
     </div>

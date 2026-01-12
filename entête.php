@@ -19,14 +19,14 @@ session_start();
                 </p>
 <?php
 if (isset($_SESSION['profil']) and $_SESSION['profil']=="admin") {
-    echo '<div class="container border border-dark"><a href="ajouter_un_livre.php" class="btn">Ajouter un livre</a> <a href="creer_un_membre.php" class="btn">Créer un membre</a></div>';
+    echo '<div class="container border border-secondary bg-secondary rounded p-2"><a href="ajouter_un_livre.php" class="btn">Ajouter un livre</a> <a href="creer_un_membre.php" class="btn">Créer un membre</a></div>';
 } else {
-    echo '<nav class="navbar">
+    echo '<nav class="navbar bg-secondary rounded pb-0 pt-3 px-2">
     <div class="container">
     <form class="d-flex" action="recherche_traiter.php" method="get">
     <input class="barre-recherche form-control me-2" type="text" placeholder="Rechercher dans le catalogue (saisie du nom de l auteur)" name="AuteurRechercher" style="width:800px">
-    <input class="btn btn-primary" type="submit" value="Rechercher">
-    <a href="panier.php" class="btn btn-white border-black" type="button">Panier</a>
+    <input class="btn btn-primary mx-2" type="submit" value="Rechercher">
+    <a href="panier.php" class="btn btn-success" type="button">Panier</a>
     </form>
     </div>
     </nav>';

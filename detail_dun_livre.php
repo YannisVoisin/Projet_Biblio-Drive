@@ -26,14 +26,14 @@ echo '<div class=" contener col-md-8">
 if ($emprunter) {
   echo '<span class="text-danger">Indisponible</span>';
 } else {
-  echo '<span class="text-success">Disponible</span>';
+  echo '<span class="text-success">Disponible </span>';
   if (!isset($_SESSION['prenom'])) {
     echo '<h5>Pour pouvoir réserver vous devez posséder un compte et vous identifier</h5>';
   } else {
     if ($_SESSION['reservations']==0) {
       echo ' Vous ne pouvez plus emprunter de livres';
     } else {
-      echo '<a href="http://localhost/Projet_Biblio-Drive/panier.php?nolivre='.$nolivre.'" class="btn btn-primary" role="button"> Emprunter (ajout au panier)</a>';
+      echo '<a href="http://localhost/Projet_Biblio-Drive/panier.php?nolivre='.$nolivre.'" class="btn btn-success" role="button"> Emprunter (ajout au panier)</a>';
     }
   }
 }

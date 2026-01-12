@@ -8,14 +8,14 @@ if ($_SESSION['profil'] != "admin") {
     header('location:accueil.php');
 }else {
 if(!isset($_POST['btncreermembre'])) {
-    echo '<form class="d-flex flex-column" action="creer_un_membre.php" method="post">
-        <span>Mel : <input type="text" name="mel" required></span>
-        <span>Mot de passe : <input type="text" name="mdp" required></span>
-        <span>Nom : <input type="text" name="nom"></span>
-        <span>Prénom : <input type="text" name="prenom" required></span>
-        <span>Adresse : <input type="text" name="adresse" required></span>
-        <span>Ville : <input type="text" name="ville" required></span>
-        <span>Code postal : <input type="text" name="codepostal" required></span>
+    echo '<form class="d-flex flex-column border border-secondary rounded p-3 m-2" action="creer_un_membre.php" method="post">
+        <span class="p-2">Mel : <input type="text" name="mel" required></span>
+        <span class="p-2">Mot de passe : <input type="text" name="mdp" required></span>
+        <span class="p-2">Nom : <input type="text" name="nom"></span>
+        <span class="p-2">Prénom : <input type="text" name="prenom" required></span>
+        <span class="p-2">Adresse : <input type="text" name="adresse" required></span>
+        <span class="p-2">Ville : <input type="text" name="ville" required></span>
+        <span class="p-2">Code postal : <input type="text" name="codepostal" required></span>
         <hr>
         <input type="submit" value="Créer un membre" name="btncreermembre">
     </form>';
