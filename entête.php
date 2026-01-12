@@ -35,7 +35,7 @@ if (isset($_SESSION['profil']) and $_SESSION['profil']=="admin") {
 ?>                     
             </div>
             <div class="col-md-3">
-                <a class="d-flex justify-content-center" href="accueil.php"><img src = "logo.png" style="width:40%"></a>
+                <a class="d-flex justify-content-center" href="accueil.php"><img src = "./images/logo.png" style="width:40%"></a>
             </div>
         </div>
     </div>
