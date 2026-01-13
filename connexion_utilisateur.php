@@ -37,7 +37,13 @@ if (isset($_SESSION['prenom'])) {
         $_SESSION['profil'] = $utilisateur->profil;
         $_SESSION['panier']= array("tableaupanier"=>$panier, "mail"=>$utilisateur->mel);
         $_SESSION['panier']['tableaupanier'] = [];
-        $_SESSION['reservations'] = 5;
+        require_once('connexion.php');
+        $stmd = $connexion->prepare("SELECT COUNT(*) AS total FROM emprunter Where mel = :mel");
+        $stmd->bindParam(':mel', $_SESSION['mail']);
+        $stmd->execute();
+        $emprunts = $stmd->fetch(PDO::FETCH_OBJ);
+        $_SESSION['reservations'] = 5- (count($_SESSION['panier']['tableaupanier']) + $emprunts->total);
+        $_SESSION['emprunts'] = $emprunts->total;
         header('location:accueil.php');
     } else {
         echo "Identifiant et/ou mot de passe incorrect, revenez à l'accueil pour réessayer";

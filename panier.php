@@ -26,14 +26,7 @@ if (!isset($_SESSION['prenom'])) {
         unset($_SESSION['panier']['tableaupanier'][$livresuprimer]);
         header("Location: panier.php");
     }
-
-    require_once('connexion.php');
-    $stmd = $connexion->prepare("SELECT COUNT(*) AS total FROM emprunter Where mel = :mel");
-    $stmd->bindParam(':mel', $_SESSION['mail']);
-    $stmd->execute();
-    $emprunts = $stmd->fetch(PDO::FETCH_OBJ);
-    $_SESSION['reservations'] = 5- (count($_SESSION['panier']['tableaupanier']) + $emprunts->total);
-    echo '<h6 class="d-flex justify-content-center text-primary">(encore '.$_SESSION["reservations"].' réservation(s) possible(s), '.$emprunts->total.' emprunt(s) en cours)</h6>';
+    echo '<h6 class="d-flex justify-content-center text-primary">(encore '.$_SESSION["reservations"].' réservation(s) possible(s), '.$_SESSION["emprunts"].' emprunt(s) en cours)</h6>';
 
     foreach ($_SESSION['panier']['tableaupanier'] as $x => $value) {
         echo '<div class="elements">';
