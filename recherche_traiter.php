@@ -1,5 +1,5 @@
 <?php
-    include 'entête.php';
+    include 'entete.php';
 ?>
 <div class="col-md-9 mt-2">
 <?php
@@ -8,6 +8,7 @@ if(isset($_GET['AuteurRechercher'])) {
   $stmt = $connexion->prepare("SELECT * From livre l Inner join auteur a on(l.noauteur = a.noauteur) Where a.nom like :recherche Order By anneeparution ASC");
   $stmt->setFetchMode(PDO::FETCH_OBJ);
   $recherche = $_GET['AuteurRechercher'];
+  $recherche = "%".$recherche."%";
   $stmt->bindValue(':recherche', $recherche);
   $stmt->execute();
 

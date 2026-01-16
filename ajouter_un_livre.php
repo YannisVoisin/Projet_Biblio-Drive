@@ -1,5 +1,5 @@
 <?php
-include 'entête.php'
+include 'entete.php'
 ?>
 <div class="contener col-md-9 d-flex align-items-center flex-column mt-2">
     <h1 class="text-danger">Ajouter un livre</h1>

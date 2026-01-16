@@ -1,5 +1,5 @@
 <?php
-  include 'entête.php';
+  include 'entete.php';
 ?>
 <div class=" contener col-md-9 d-flex flex-direction-row mt-2">
 <?php
